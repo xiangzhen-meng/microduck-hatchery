@@ -1,0 +1,625 @@
+[
+  {
+    "task_id": "Mjlab-Velocity-Flat-MicroDuck",
+    "title": "平地速度跟踪",
+    "config_revision": "fixture-v1:Mjlab-Velocity-Flat-MicroDuck",
+    "algorithm": "PPO",
+    "network": "512 → 256 → 128 · ELU",
+    "fields": [
+      {
+        "path": "agent.run_name",
+        "label": "策略名称",
+        "type": "string",
+        "default_value": "walk_baseline_v2",
+        "editable": true,
+        "minimum": null,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.max_iterations",
+        "label": "计划轮数",
+        "type": "integer",
+        "default_value": 5000,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "env.scene.num_envs",
+        "label": "并行环境",
+        "type": "integer",
+        "default_value": 4096,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.learning_rate",
+        "label": "初始学习率",
+        "type": "number",
+        "default_value": 0.001,
+        "editable": true,
+        "minimum": 1e-09,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.num_steps_per_env",
+        "label": "Rollout 长度",
+        "type": "integer",
+        "default_value": 24,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.entropy_coef",
+        "label": "熵系数",
+        "type": "number",
+        "default_value": 0.01,
+        "editable": true,
+        "minimum": 0,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.clip_param",
+        "label": "PPO Clip",
+        "type": "number",
+        "default_value": 0.2,
+        "editable": true,
+        "minimum": 0.001,
+        "maximum": 1,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.seed",
+        "label": "随机种子",
+        "type": "integer",
+        "default_value": 42,
+        "editable": true,
+        "minimum": 0,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.gamma",
+        "label": "Gamma",
+        "type": "number",
+        "default_value": 0.99,
+        "editable": true,
+        "minimum": 0,
+        "maximum": 1,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.lam",
+        "label": "GAE Lambda",
+        "type": "number",
+        "default_value": 0.95,
+        "editable": true,
+        "minimum": 0,
+        "maximum": 1,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.num_learning_epochs",
+        "label": "更新 Epoch",
+        "type": "integer",
+        "default_value": 5,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.num_mini_batches",
+        "label": "Mini-batch 数",
+        "type": "integer",
+        "default_value": 4,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.save_interval",
+        "label": "保存间隔",
+        "type": "integer",
+        "default_value": 250,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.desired_kl",
+        "label": "目标 KL",
+        "type": "number",
+        "default_value": 0.01,
+        "editable": true,
+        "minimum": 1e-09,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      }
+    ],
+    "rewards": [
+      {
+        "name": "track_linear_velocity",
+        "label": "线速度跟踪",
+        "group": "任务",
+        "weight": 2.0,
+        "func": "track_linear_velocity",
+        "params": {
+          "std": 0.316228
+        },
+        "current_value": 1.52,
+        "scheduled": false
+      },
+      {
+        "name": "track_angular_velocity",
+        "label": "角速度跟踪",
+        "group": "任务",
+        "weight": 2.0,
+        "func": "track_angular_velocity",
+        "params": {
+          "std": 0.707107
+        },
+        "current_value": 1.28,
+        "scheduled": false
+      },
+      {
+        "name": "upright",
+        "label": "保持直立",
+        "group": "姿态",
+        "weight": 2.0,
+        "func": "upright",
+        "params": {
+          "std": 0.223607
+        },
+        "current_value": 1.86,
+        "scheduled": false
+      },
+      {
+        "name": "action_rate_l2",
+        "label": "动作平滑",
+        "group": "正则",
+        "weight": -0.1,
+        "func": "action_rate_l2",
+        "params": {},
+        "current_value": -0.18,
+        "scheduled": true
+      },
+      {
+        "name": "foot_slip",
+        "label": "足部滑移",
+        "group": "正则",
+        "weight": -0.1,
+        "func": "foot_slip",
+        "params": {
+          "command_threshold": 0.01
+        },
+        "current_value": -0.04,
+        "scheduled": false
+      }
+    ],
+    "source": "fixture",
+    "source_notice": "界面演示配置；真实默认值从你选择的工作区读取。"
+  },
+  {
+    "task_id": "Mjlab-StandUp-Flat-MicroDuck",
+    "title": "起身恢复",
+    "config_revision": "fixture-v1:Mjlab-StandUp-Flat-MicroDuck",
+    "algorithm": "PPO",
+    "network": "512 → 256 → 128 · ELU",
+    "fields": [
+      {
+        "path": "agent.run_name",
+        "label": "策略名称",
+        "type": "string",
+        "default_value": "standup_baseline_v2",
+        "editable": true,
+        "minimum": null,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.max_iterations",
+        "label": "计划轮数",
+        "type": "integer",
+        "default_value": 5000,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "env.scene.num_envs",
+        "label": "并行环境",
+        "type": "integer",
+        "default_value": 4096,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.learning_rate",
+        "label": "初始学习率",
+        "type": "number",
+        "default_value": 0.001,
+        "editable": true,
+        "minimum": 1e-09,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.num_steps_per_env",
+        "label": "Rollout 长度",
+        "type": "integer",
+        "default_value": 24,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.entropy_coef",
+        "label": "熵系数",
+        "type": "number",
+        "default_value": 0.01,
+        "editable": true,
+        "minimum": 0,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.clip_param",
+        "label": "PPO Clip",
+        "type": "number",
+        "default_value": 0.2,
+        "editable": true,
+        "minimum": 0.001,
+        "maximum": 1,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.seed",
+        "label": "随机种子",
+        "type": "integer",
+        "default_value": 42,
+        "editable": true,
+        "minimum": 0,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.gamma",
+        "label": "Gamma",
+        "type": "number",
+        "default_value": 0.99,
+        "editable": true,
+        "minimum": 0,
+        "maximum": 1,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.lam",
+        "label": "GAE Lambda",
+        "type": "number",
+        "default_value": 0.95,
+        "editable": true,
+        "minimum": 0,
+        "maximum": 1,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.num_learning_epochs",
+        "label": "更新 Epoch",
+        "type": "integer",
+        "default_value": 5,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.num_mini_batches",
+        "label": "Mini-batch 数",
+        "type": "integer",
+        "default_value": 4,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.save_interval",
+        "label": "保存间隔",
+        "type": "integer",
+        "default_value": 250,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.desired_kl",
+        "label": "目标 KL",
+        "type": "number",
+        "default_value": 0.01,
+        "editable": true,
+        "minimum": 1e-09,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      }
+    ],
+    "rewards": [
+      {
+        "name": "task_progress",
+        "label": "主任务进展（样例）",
+        "group": "任务",
+        "weight": 2.0,
+        "func": "fixture_task_progress",
+        "params": {},
+        "current_value": 1.5,
+        "scheduled": false
+      },
+      {
+        "name": "upright",
+        "label": "保持直立",
+        "group": "姿态",
+        "weight": 2.0,
+        "func": "upright",
+        "params": {
+          "std": 0.223607
+        },
+        "current_value": 1.86,
+        "scheduled": false
+      },
+      {
+        "name": "action_rate_l2",
+        "label": "动作平滑",
+        "group": "正则",
+        "weight": -0.1,
+        "func": "action_rate_l2",
+        "params": {},
+        "current_value": -0.18,
+        "scheduled": true
+      }
+    ],
+    "source": "fixture",
+    "source_notice": "界面演示配置；真实默认值从你选择的工作区读取。"
+  },
+  {
+    "task_id": "Mjlab-BallKick-Flat-MicroDuck",
+    "title": "踢球任务",
+    "config_revision": "fixture-v1:Mjlab-BallKick-Flat-MicroDuck",
+    "algorithm": "PPO",
+    "network": "512 → 256 → 128 · ELU",
+    "fields": [
+      {
+        "path": "agent.run_name",
+        "label": "策略名称",
+        "type": "string",
+        "default_value": "ballkick_baseline_v2",
+        "editable": true,
+        "minimum": null,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.max_iterations",
+        "label": "计划轮数",
+        "type": "integer",
+        "default_value": 5000,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "env.scene.num_envs",
+        "label": "并行环境",
+        "type": "integer",
+        "default_value": 4096,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.learning_rate",
+        "label": "初始学习率",
+        "type": "number",
+        "default_value": 0.001,
+        "editable": true,
+        "minimum": 1e-09,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.num_steps_per_env",
+        "label": "Rollout 长度",
+        "type": "integer",
+        "default_value": 24,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.entropy_coef",
+        "label": "熵系数",
+        "type": "number",
+        "default_value": 0.01,
+        "editable": true,
+        "minimum": 0,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.clip_param",
+        "label": "PPO Clip",
+        "type": "number",
+        "default_value": 0.2,
+        "editable": true,
+        "minimum": 0.001,
+        "maximum": 1,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.seed",
+        "label": "随机种子",
+        "type": "integer",
+        "default_value": 42,
+        "editable": true,
+        "minimum": 0,
+        "maximum": null,
+        "advanced": false,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.gamma",
+        "label": "Gamma",
+        "type": "number",
+        "default_value": 0.99,
+        "editable": true,
+        "minimum": 0,
+        "maximum": 1,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.lam",
+        "label": "GAE Lambda",
+        "type": "number",
+        "default_value": 0.95,
+        "editable": true,
+        "minimum": 0,
+        "maximum": 1,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.num_learning_epochs",
+        "label": "更新 Epoch",
+        "type": "integer",
+        "default_value": 5,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.num_mini_batches",
+        "label": "Mini-batch 数",
+        "type": "integer",
+        "default_value": 4,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.save_interval",
+        "label": "保存间隔",
+        "type": "integer",
+        "default_value": 250,
+        "editable": true,
+        "minimum": 1,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      },
+      {
+        "path": "agent.algorithm.desired_kl",
+        "label": "目标 KL",
+        "type": "number",
+        "default_value": 0.01,
+        "editable": true,
+        "minimum": 1e-09,
+        "maximum": null,
+        "advanced": true,
+        "enum": null
+      }
+    ],
+    "rewards": [
+      {
+        "name": "task_progress",
+        "label": "主任务进展（样例）",
+        "group": "任务",
+        "weight": 2.0,
+        "func": "fixture_task_progress",
+        "params": {},
+        "current_value": 1.5,
+        "scheduled": false
+      },
+      {
+        "name": "upright",
+        "label": "保持直立",
+        "group": "姿态",
+        "weight": 2.0,
+        "func": "upright",
+        "params": {
+          "std": 0.223607
+        },
+        "current_value": 1.86,
+        "scheduled": false
+      },
+      {
+        "name": "action_rate_l2",
+        "label": "动作平滑",
+        "group": "正则",
+        "weight": -0.1,
+        "func": "action_rate_l2",
+        "params": {},
+        "current_value": -0.18,
+        "scheduled": true
+      }
+    ],
+    "source": "fixture",
+    "source_notice": "界面演示配置；真实默认值从你选择的工作区读取。"
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "training-job.schema.json",
+  "type": "object",
+  "required": [
+    "job_id",
+    "workspace_id",
+    "status",
+    "source",
+    "can_stop",
+    "progress",
+    "created_at",
+    "run_id"
+  ],
+  "properties": {
+    "job_id": {
+      "type": "string"
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "starting",
+        "running",
+        "stopping",
+        "completed",
+        "stopped",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "source": {
+      "enum": [
+        "web",
+        "external"
+      ]
+    },
+    "can_stop": {
+      "type": "boolean"
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gpu_index": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "number"
+    },
+    "requested_config": {
+      "type": "object"
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "completed_this_run": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "planned_this_run": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "eta_seconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "estimated_end_at": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "timing": {
+          "$ref": "training-timing.schema.json"
+        }
+      }
+    }
+  }
+}

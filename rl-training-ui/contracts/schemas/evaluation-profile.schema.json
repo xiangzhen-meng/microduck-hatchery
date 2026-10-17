@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evaluation-profile.schema.json",
+  "type": "object",
+  "required": [
+    "profile_id",
+    "revision",
+    "task_id",
+    "num_envs",
+    "auto_reset",
+    "overrides",
+    "max_wall_seconds"
+  ],
+  "properties": {
+    "profile_id": {
+      "const": "registered-play-v1"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "num_envs": {
+      "const": 1
+    },
+    "deterministic_policy": {
+      "const": true
+    },
+    "auto_reset": {
+      "const": false
+    },
+    "ignore_episode_timeouts": {
+      "type": "boolean"
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "default_sim_seconds": {
+      "type": ["number", "null"]
+    },
+    "max_sim_seconds": {
+      "type": ["number", "null"]
+    },
+    "max_wall_seconds": {
+      "type": ["number", "null"]
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "display_fps": {
+      "type": "number"
+    }
+  }
+}

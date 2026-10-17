@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metric.schema.json",
+  "type": "object",
+  "required": [
+    "tag",
+    "value",
+    "quality",
+    "source_timestamp",
+    "observed_at"
+  ],
+  "properties": {
+    "tag": {
+      "type": "string"
+    },
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "quality": {
+      "enum": [
+        "valid",
+        "missing",
+        "invalid",
+        "stale"
+      ]
+    },
+    "source_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "training_timing": {
+      "$ref": "training-timing.schema.json"
+    },
+    "derivation": {
+      "enum": [
+        "native_profiler",
+        "event_interval_mean"
+      ]
+    }
+  }
+}

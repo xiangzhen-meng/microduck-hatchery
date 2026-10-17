@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run.schema.json",
+  "type": "object",
+  "required": [
+    "workspace_id",
+    "run_id",
+    "source",
+    "run_state",
+    "iteration",
+    "metrics",
+    "history",
+    "server_time",
+    "last_metric_at"
+  ],
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "fixture",
+        "tensorboard"
+      ]
+    },
+    "run_state": {
+      "enum": [
+        "unknown",
+        "starting",
+        "running",
+        "completed",
+        "failed",
+        "stopped"
+      ]
+    },
+    "iteration": {
+      "type": "object",
+      "required": [
+        "raw_index",
+        "start_index",
+        "completed_this_run",
+        "planned_this_run"
+      ]
+    },
+    "metrics": {
+      "type": "array"
+    },
+    "history": {
+      "type": "array"
+    },
+    "log_size_bytes": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "log_file_count": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "effective_config": {
+      "type": "object"
+    },
+    "config_sources": {
+      "type": "object"
+    },
+    "environment": {
+      "description": "Selected run's saved environment and curriculum definitions; live values are run-scoped metrics, never current source defaults.",
+      "type": ["object", "null"],
+      "anyOf": [{"$ref": "environment.schema.json"}, {"type": "null"}]
+    },
+    "reward_weights": {
+      "type": "object"
+    },
+    "current_reward_weights": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "training-timing.schema.json",
+  "type": "object",
+  "properties": {
+    "source": {
+      "enum": [
+        "native_profiler",
+        "event_interval_mean"
+      ]
+    },
+    "seconds_per_iteration": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "collection_seconds": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "learning_seconds": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "step": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "observed_at": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "age_seconds": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "fresh": {
+      "type": "boolean"
+    },
+    "state": {
+      "enum": [
+        "normal",
+        "slow",
+        "very_slow",
+        "stale",
+        "unavailable"
+      ]
+    },
+    "classification": {
+      "const": "fixed_intervals"
+    },
+    "slow_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "very_slow_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    }
+  }
+}

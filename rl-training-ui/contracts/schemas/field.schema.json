@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "field.schema.json",
+  "type": "object",
+  "required": [
+    "path",
+    "label",
+    "type",
+    "default_value",
+    "editable"
+  ],
+  "properties": {
+    "path": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "integer",
+        "number",
+        "string"
+      ]
+    },
+    "editable": {
+      "type": "boolean"
+    }
+  }
+}

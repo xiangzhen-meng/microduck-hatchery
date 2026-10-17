@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visualization-frame.schema.json",
+  "type": "object",
+  "required": [
+    "session_id",
+    "generation",
+    "frame_seq",
+    "episode",
+    "control_step",
+    "sim_time",
+    "diagnostics"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "frame_seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "episode": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "control_step": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sim_time": {
+      "type": "number"
+    },
+    "diagnostics": {
+      "type": "object",
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "reward": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "reward_terms": {
+          "type": "array"
+        },
+        "action": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "qpos": {
+          "type": "array"
+        },
+        "qvel": {
+          "type": "array"
+        },
+        "ctrl": {
+          "type": "array"
+        },
+        "render_pose_max_error_m": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "commands": {
+          "type": "array"
+        },
+        "velocity_tracking": {
+          "type": "array",
+          "description": "同帧机体坐标系目标和实际速度；误差为实际减目标，MAE/RMSE 每个控制步累计。相对误差为绝对误差除以目标绝对值；MAPE/RMSPE 为有效控制步相对误差的均值/均方根。相对值传输比值，前端转换百分比。低于阈值的目标不计算相对误差，重置清空统计。",
+          "items": {
+            "type": "object",
+            "required": [
+              "command_name",
+              "coordinate_frame",
+              "target",
+              "actual",
+              "error",
+              "absolute_error",
+              "samples"
+            ],
+            "properties": {
+              "command_name": {
+                "type": "string"
+              },
+              "coordinate_frame": {
+                "const": "body"
+              },
+              "target": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "actual": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "error": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "absolute_error": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "mae": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "rmse": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "relative_error": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "description": "x/y/yaw 同帧相对误差；目标接近零时该轴为 null。"
+              },
+              "relative_mae": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "description": "x/y/yaw 的 MAPE；没有有效样本时该轴为 null。"
+              },
+              "relative_rmse": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "description": "x/y/yaw 的 RMSPE。"
+              },
+              "relative_samples": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "每轴参与相对误差统计的有效控制步数。"
+              },
+              "relative_min_target": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "description": "每轴可计算相对误差的最小目标绝对值，单位依次为 m/s、m/s、rad/s。"
+              },
+              "samples": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "disturbances": {
+          "type": "array",
+          "description": "原生周期事件的实际控制状态；按控制步调度，默认关闭。单次推扰在下一控制步事件阶段施加；last/recent.delta 是原生速度推扰的世界坐标增量，依次 x/y/z m/s、roll/pitch/yaw rad/s。重置清空计数和待施加队列，保留开关及设置。",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "enabled",
+              "strength",
+              "interval_s",
+              "count",
+              "next_in_s",
+              "pending_pulses",
+              "applied_command_id",
+              "last",
+              "recent"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "strength": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "interval_s": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "next_in_s": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "pending_pulses": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8
+              },
+              "applied_command_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "last": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "recent": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "initial_pose": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "id",
+            "label",
+            "applied_command_id"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "applied_command_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "image_mime": {
+      "enum": [
+        "image/jpeg",
+        "image/png"
+      ]
+    },
+    "last_command_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_camera_command_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "telemetry": {
+      "type": "object"
+    }
+  }
+}

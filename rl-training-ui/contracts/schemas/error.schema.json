@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "error.schema.json",
+  "type": "object",
+  "required": [
+    "code",
+    "message",
+    "field_errors"
+  ],
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "field_errors": {
+      "type": "array"
+    }
+  }
+}

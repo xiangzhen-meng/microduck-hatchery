@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task.schema.json",
+  "type": "object",
+  "required": [
+    "task_id",
+    "config_revision",
+    "algorithm",
+    "fields",
+    "rewards",
+    "source"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "config_revision": {
+      "type": "string"
+    },
+    "fields": {
+      "type": "array"
+    },
+    "rewards": {
+      "type": "array"
+    },
+    "environment": {
+      "description": "Registered task configuration for previews without a selected run; origin is registered.",
+      "type": "object",
+      "$ref": "environment.schema.json"
+    },
+    "source": {
+      "enum": [
+        "fixture",
+        "workspace"
+      ]
+    }
+  }
+}

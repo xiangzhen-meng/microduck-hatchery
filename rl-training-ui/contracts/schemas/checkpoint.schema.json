@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "checkpoint.schema.json",
+  "type": "object",
+  "required": [
+    "checkpoint_id",
+    "filename",
+    "size_bytes",
+    "modified_at",
+    "iteration",
+    "identity",
+    "ready"
+  ],
+  "properties": {
+    "checkpoint_id": {
+      "type": "string"
+    },
+    "filename": {
+      "type": "string"
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "modified_at": {
+      "type": "number"
+    },
+    "iteration": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "identity": {
+      "type": "string"
+    },
+    "ready": {
+      "type": "boolean"
+    }
+  }
+}

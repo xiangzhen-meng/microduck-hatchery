@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "model-detail.schema.json",
+  "type": "object",
+  "required": [
+    "model_id",
+    "source",
+    "parameter_source",
+    "task_id",
+    "model_sha256",
+    "interface_sha256",
+    "joints",
+    "actuators",
+    "actuator_groups",
+    "mass_kg",
+    "total_power_limit_w"
+  ],
+  "properties": {
+    "model_id": {
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "registered",
+        "imported"
+      ]
+    },
+    "parameter_source": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_sha256": {
+      "type": "string"
+    },
+    "interface_sha256": {
+      "type": "string"
+    },
+    "mass_kg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "total_power_limit_w": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "joints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "limited",
+          "position_range",
+          "velocity_limit",
+          "power_limit_w"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "limited": {
+            "type": "boolean"
+          },
+          "position_range": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "velocity_limit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "power_limit_w": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "index": {
+            "type": "integer"
+          },
+          "body_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actuator_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "actuation": {
+            "enum": [
+              "direct",
+              "passive",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "actuators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "force_range",
+          "control_range",
+          "power_limit_w"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "force_range": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "control_range": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "power_limit_w": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "joint_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "actuator_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "class_name",
+          "config",
+          "delay_steps",
+          "delay_ms"
+        ],
+        "properties": {
+          "class_name": {
+            "type": "string"
+          },
+          "config": {
+            "type": "object"
+          },
+          "delay_steps": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "delay_ms": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "driver": {
+            "type": "object",
+            "description": "CPU 构建的实际执行器及加载的 BAM 参数；不初始化仿真。固件 K_P 与 PD 增益分别标明，缺失 K_D 为 null。",
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "command_field": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kp": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "kd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "gain_kind": {
+                "enum": [
+                  "firmware",
+                  "pd"
+                ]
+              },
+              "parameters": {
+                "type": "object"
+              },
+              "parameter_path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "parameter_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "electrical_damping": {
+                "type": "number",
+                "description": "K_t²/R 推导的电气阻尼，单位 Nm·s/rad，非独立固件 K_D。"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

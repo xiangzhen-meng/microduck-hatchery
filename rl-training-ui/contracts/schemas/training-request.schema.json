@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "training-request.schema.json",
+  "type": "object",
+  "required": [
+    "task_id",
+    "base_config_revision",
+    "overrides",
+    "gpu_index",
+    "request_id"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_config_revision": {
+      "type": "string"
+    },
+    "overrides": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "gpu_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9-]{16,80}$"
+    }
+  }
+}

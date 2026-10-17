@@ -1,0 +1,13 @@
+import { esc } from '../components/dom.js';
+import { icon } from '../components/icons.js';
+export function recordingControls() {
+ return `<div id="wb-recording" class="viewer-recording" role="group" aria-label="观察窗口视频录制"><div class="viewer-record-split"><button type="button" class="viewer-record-toggle" data-record-action="toggle" title="开始录制观察窗口" disabled><span class="viewer-record-dot" aria-hidden="true"></span><span data-record-label>录制</span></button><button type="button" class="viewer-record-menu-toggle" data-record-action="menu" aria-label="录制选项" title="录制选项" aria-haspopup="dialog" aria-expanded="false" aria-controls="wb-record-options">${icon('chevron')}</button></div><a class="viewer-record-download" data-record-latest hidden title="下载最新录制片段" aria-label="下载最新录制片段">${icon('download')}</a><div id="wb-record-options" class="viewer-record-menu" popover="auto" role="dialog" aria-label="录制选项"><div class="viewer-record-menu-heading"><strong>视频录制</strong><button type="button" data-record-action="close" aria-label="关闭录制选项">${icon('x')}</button></div><label class="viewer-record-auto"><input type="checkbox" data-record-auto>本次运行自动录制</label><fieldset class="viewer-record-formats"><legend>格式</legend><div data-record-formats></div></fieldset><p class="viewer-record-note">自动录制随运行暂停；手动录制保留暂停时的观察。视频按窗口播放速度输出。</p><p class="viewer-record-error" data-record-error role="status"></p><div data-record-clips></div><p class="viewer-record-note">片段暂存在当前页面，点击下载保存到电脑。</p><button type="button" class="viewer-record-repair" data-record-action="repair">修复已有 WebM</button><input type="file" accept=".webm,video/webm" data-record-file hidden><p class="viewer-record-note">选择旧视频补齐时长和定位索引，在页面内处理后下载，不会上传或改动原文件。</p></div><span class="sr-only" data-record-status role="status"></span></div>`;
+}
+export const recordingTime = milliseconds => {
+ const seconds=Math.max(0,Math.floor(milliseconds/1000));
+ return Math.floor(seconds/60).toString().padStart(2,'0')+':'+(seconds%60).toString().padStart(2,'0');
+};
+export function recordedClips(clips) {
+ if(!clips.length)return '';
+ return `<div class="viewer-record-clips-heading">录制片段 · ${clips.length}</div><ul class="viewer-record-clips">${clips.slice().reverse().map(c=>`<li><a href="${esc(c.url)}" download="${esc(c.name)}" title="${esc(c.name)}"><span>${esc(c.name)}</span><small>${recordingTime(c.elapsedMs)} · ${(c.size/1024/1024).toFixed(1)} MB${c.seekable===false?' · 原始片段，定位索引未修复':''}</small></a><button type="button" data-record-remove="${esc(c.id)}" aria-label="移除片段 ${esc(c.name)}" title="移除页面缓存，保留已下载文件">${icon('x')}</button></li>`).join('')}</ul>`;
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visualization-request.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "checkpoint_id",
+    "task_id",
+    "model_id"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "checkpoint_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "profile_id": {
+      "const": "registered-play-v1"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "sim_seconds": {
+      "type": ["number", "null"],
+      "minimum": 1,
+      "description": "Null or omitted means continuous observation until manually stopped. A number sets an optional simulation-time limit."
+    }
+  }
+}

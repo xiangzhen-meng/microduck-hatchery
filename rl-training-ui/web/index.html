@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroDuck · RL Studio</title>
+<meta name="description" content="MicroDuck 强化学习实验与配置决策工作台">
+<link rel="stylesheet" href="/styles/foundation.css"><link rel="stylesheet" href="/styles/studio.css"><link rel="stylesheet" href="/styles/select.css"><link rel="stylesheet" href="/styles/workbench.css"><link rel="stylesheet" href="/styles/remote-control.css"><link rel="stylesheet" href="/styles/recording.css"><link rel="stylesheet" href="/styles/training.css"><link rel="stylesheet" href="/styles/environment.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到工作区</a>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="brand-icon">μ</span><span>MicroDuck<small>REINFORCEMENT LAB</small></span></a>
+  <div class="nav-label">实验工作台</div>
+  <nav aria-label="主要导航">
+    <a href="#overview" class="nav-item active" data-nav="overview"><span data-icon="layout"></span>训练总览</a>
+    <a href="#drafts" class="nav-item" data-nav="drafts"><span data-icon="sliders"></span>下一次实验<span id="draft-count" class="nav-count" hidden>0</span></a>
+    <a href="#history" class="nav-item" data-nav="history"><span data-icon="clock"></span>实验记录</a>
+    <a href="#workbench" class="nav-item" data-nav="workbench"><span data-icon="cube"></span>3D 工作台</a>
+    <a href="#workspaces" class="nav-item" data-nav="workspaces"><span data-icon="folder"></span>工作区管理</a>
+  </nav>
+  <div class="side-note"><span class="tiny-dot"></span> 让每次调整都有依据<p>查看训练、理解差异，<br>准备下一次实验。</p></div>
+  <button class="nav-item tb-side" data-action="tensorboard"><span data-icon="external"></span>打开 TensorBoard</button>
+  <div class="side-bottom"><span class="connection-dot"></span> 本机决策工作台<small>MICRODUCK / RL STUDIO</small></div>
+</aside>
+<div class="workspace-shell">
+<header class="topbar">
+  <div class="workspace-control"><span data-icon="folder"></span><label for="workspace-select" class="sr-only">选择工作区</label><select id="workspace-select"><option>正在读取工作区…</option></select><button class="icon-button" data-action="add-workspace" aria-label="添加工作区" title="添加工作区"><span data-icon="plus"></span></button></div>
+  <div class="topbar-right"><span id="last-data-time" class="muted" style="font-size:10px"></span><span class="connection-indicator" id="connection-status"><span class="tiny-dot"></span>连接中</span><span class="top-divider"></span><span class="mono version">RL / 01</span></div>
+</header>
+<main id="main" tabindex="-1"><div id="loading" class="loading-view"><span class="spinner"></span><p>正在打开训练工作台…</p></div><div id="view"></div></main>
+<footer class="footer"><span>MicroDuck RL Studio <span class="muted">· 人类做决策，数据提供依据</span></span><span>详细指标分析交给 TensorBoard <span data-icon="external"></span></span></footer>
+</div>
+</div>
+<dialog id="training-dialog" class="studio-dialog"></dialog>
+<dialog id="workspace-dialog" class="studio-dialog">
+<form id="workspace-form">
+<div class="dialog-header"><div><span class="eyebrow">WORKSPACE</span><h2>添加你的工作区</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="关闭"><span data-icon="x"></span></button></div>
+<p class="muted">选择服务器上的个人 MicroDuck 源码。任务、配置与记录会随工作区切换。</p>
+<label class="form-row">工作区名称<input name="name" placeholder="例如：步态实验" maxlength="100"></label>
+<label class="form-row">服务器源码根目录<input name="repo_path" placeholder="/home/renatus/你的工作区" required><small>该目录应包含 src/mjlab_microduck。</small></label>
+<label class="form-row">训练日志根目录<textarea name="logs_roots" rows="2" placeholder="一行一个服务器绝对路径，可稍后填写"></textarea><small>指定日志根目录，自动识别其下已有训练记录。</small></label><label class="check-row"><input name="auto_logs" type="checkbox" checked>自动识别工作区内 logs/ 与 runs/ 目录</label>
+<label class="form-row">TensorBoard 地址（可选）<input name="tensorboard_url" type="url" placeholder="http://127.0.0.1:6006"></label>
+<p id="workspace-form-error" class="form-error" role="alert"></p>
+<div class="dialog-actions"><button type="button" class="button secondary" data-action="close-dialog">取消</button><button type="submit" class="button primary">验证并添加 <span data-icon="arrow"></span></button></div>
+</form>
+</dialog>
+<dialog id="tb-dialog" class="studio-dialog small-dialog">
+<form id="tb-form"><div class="dialog-header"><div><span class="eyebrow">TENSORBOARD</span><h2>连接已有 TensorBoard</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="关闭"><span data-icon="x"></span></button></div><p class="muted">新训练会自动关联 TensorBoard。旧记录或自行启动的服务，可在这里填写浏览器可访问的地址。</p><label class="form-row">TensorBoard 地址<input name="tensorboard_url" type="url" required placeholder="http://127.0.0.1:6006"></label><p class="small muted">自动关联的服务通过当前 Web 页面访问。手动连接远程服务时，请先转发 TensorBoard 的端口。</p><p id="tb-form-error" class="form-error" role="alert"></p><div class="dialog-actions"><button class="button primary" type="submit">保存入口</button></div></form>
+</dialog>
+<dialog id="run-dialog" class="studio-dialog">
+<form id="run-form"><div class="dialog-header"><div><span class="eyebrow">TRAINING RECORD</span><h2>登记训练记录</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="关闭"><span data-icon="x"></span></button></div><p class="muted">选择已有日志目录。缺少任务 ID 的旧记录可补充归属，信息仅保存在 Web 登记中。</p><label class="form-row">记录目录<input name="run_path" required placeholder="/home/renatus/你的工作区/logs/rsl_rl/实验/记录"></label><label class="form-row">显示名称（可选）<input name="title" maxlength="200"></label><label class="form-row">对应注册任务<select name="task_id"></select><small>原始 manifest 中已有任务 ID 时，以原始记录为准。</small></label><p id="run-form-error" class="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary" data-action="close-dialog">取消</button><button type="submit" class="button primary">验证并登记</button></div></form>
+</dialog>
+<dialog id="reward-dialog" class="studio-dialog small-dialog"><div id="reward-detail"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body></html>

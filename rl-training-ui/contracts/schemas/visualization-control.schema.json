@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visualization-control.schema.json",
+  "type": "object",
+  "required": [
+    "command_id",
+    "generation",
+    "action"
+  ],
+  "properties": {
+    "command_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "action": {
+      "enum": [
+        "pause",
+        "resume",
+        "step",
+        "reset",
+        "camera",
+        "task_command",
+        "disturbance",
+        "task_reset"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "orbit",
+        "pan",
+        "zoom",
+        "reset",
+        "follow",
+        "hold",
+        "release",
+        "configure",
+        "pulse"
+      ]
+    },
+    "dx": {
+      "type": "number",
+      "minimum": -500,
+      "maximum": 500
+    },
+    "dy": {
+      "type": "number",
+      "minimum": -500,
+      "maximum": 500
+    },
+    "name": {
+      "type": "string"
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "random": {
+      "type": "boolean"
+    },
+    "strength": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "interval_s": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "pose_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    }
+  }
+}

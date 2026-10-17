@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "environment.schema.json",
+  "type": "object",
+  "required": ["schema_version", "origin", "available", "source_files", "terrain", "timing", "commands", "events", "terminations", "curricula"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "origin": {"enum": ["saved", "registered"]},
+    "available": {"type": "boolean"},
+    "source_files": {"type": "array", "items": {"type": "string"}},
+    "terrain": {"type": "object"},
+    "timing": {"type": "array"},
+    "commands": {"type": "array"},
+    "events": {"type": "array"},
+    "terminations": {"type": "array"},
+    "curricula": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "label", "function", "kind", "stages", "metric_tag", "metric_label", "unit"],
+        "properties": {
+          "kind": {"enum": ["schedule", "adaptive", "indexed"]},
+          "stages": {"type": "array", "items": {
+            "type": "object",
+            "required": ["index", "step", "nominal_iteration", "values", "logged_value", "path", "source"],
+            "properties": {"index": {"type": "integer"}, "step": {"type": ["number", "null"]}, "nominal_iteration": {"type": ["number", "null"]}, "values": {"type": "object"}, "logged_value": {"type": ["number", "null"]}}
+          }}
+        }
+      }
+    }
+  }
+}

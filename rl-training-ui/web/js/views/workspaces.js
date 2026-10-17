@@ -1,0 +1,6 @@
+import { state } from '../state.js';
+import { esc } from '../components/dom.js';
+import { icon } from '../components/icons.js';
+export function renderWorkspaces() {
+    document.querySelector('#view').innerHTML = `<div class="page-heading"><div><span class="eyebrow">WORKSPACES</span><h1>工作区管理</h1><p class="page-description">登记个人源码与日志目录，切换实验上下文。</p></div><button class="button primary" data-action="add-workspace">${icon('plus')}添加工作区</button></div><p class="inline-alert">移除工作区只影响 Web 登记。源码、日志、模型和训练进程保留；重新添加同一路径可找回 UI 草稿。</p><div class="history-list">${state.workspaces.map(w => `<article class="section-panel history-entry"><div><h3>${esc(w.name)}${w.workspace_id === state.workspace?.workspace_id ? ' · 当前' : ''}</h3><p class="mono muted">${esc(w.repo_path || '明确标记的示例工作区')}</p><p class="muted">${w.auto_logs ? '自动识别 logs/ 与 runs/' : '自动识别已关闭'}</p><p class="mono muted">${[...w.logs_roots, ...(w.discovered_logs_roots || [])].map(esc).join('<br>') || '暂无已存在的日志目录'}</p></div><div class="history-actions"><button class="button secondary" data-action="edit-workspace" data-workspace="${esc(w.workspace_id)}">编辑目录</button><button class="link-button danger" data-action="remove-workspace" data-workspace="${esc(w.workspace_id)}">移除登记</button></div></article>`).join('') || '<p class="inline-alert">尚未添加工作区。</p>'}</div>`;
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visualization-session.schema.json",
+  "type": "object",
+  "required": [
+    "kind",
+    "workspace_id",
+    "session_id",
+    "status",
+    "generation",
+    "frame_seq",
+    "message",
+    "created_at",
+    "device",
+    "model",
+    "profile"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "policy",
+        "model"
+      ]
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "starting",
+        "paused",
+        "running",
+        "stopped",
+        "failed",
+        "finished"
+      ]
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "frame_seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "message": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "number"
+    },
+    "device": {
+      "type": "string"
+    },
+    "model": {
+      "type": "object"
+    },
+    "profile": {
+      "type": "object"
+    },
+    "checkpoint": {
+      "type": "object"
+    },
+    "checkpoint_sha256": {
+      "type": "string"
+    },
+    "task_binding": {
+      "enum": [
+        "record",
+        "explicit_test_only"
+      ]
+    },
+    "protocol": {
+      "type": "object",
+      "properties": {
+        "task_resets": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "event_name",
+            "source",
+            "poses",
+            "quick_poses",
+            "notice"
+          ],
+          "properties": {
+            "event_name": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "notice": {
+              "type": "string"
+            },
+            "quick_poses": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "poses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "label"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

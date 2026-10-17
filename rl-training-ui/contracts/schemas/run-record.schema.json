@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run-record.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "task_id",
+    "task_id_source",
+    "title",
+    "run_path",
+    "source",
+    "removed"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id_source": {
+      "enum": [
+        "manifest",
+        "ui_mapping",
+        "fixture",
+        "unknown"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "run_path": {
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "fixture",
+        "tensorboard"
+      ]
+    },
+    "removed": {
+      "type": "boolean"
+    },
+    "registration_source": {
+      "enum": [
+        "manual",
+        "discovered"
+      ]
+    }
+  }
+}

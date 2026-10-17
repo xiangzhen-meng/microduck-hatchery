@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workspace.schema.json",
+  "type": "object",
+  "required": [
+    "workspace_id",
+    "name",
+    "repo_path",
+    "logs_roots",
+    "source",
+    "capabilities"
+  ],
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "repo_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "logs_roots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "enum": [
+        "fixture",
+        "workspace"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "required": [
+        "can_execute_training"
+      ],
+      "properties": {
+        "can_execute_training": {
+          "const": false
+        }
+      }
+    },
+    "auto_logs": {
+      "type": "boolean"
+    },
+    "discovered_logs_roots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

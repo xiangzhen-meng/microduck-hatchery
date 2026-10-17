@@ -1,0 +1,53 @@
+/* Task-specific button remote, attached to the image. Editors use the top layer. */
+.remote-control-panel{padding:6px 14px;border-top:1px solid var(--line);min-width:0}
+.remote-control-panel:not(:has(>div:not([hidden]))){display:none}
+.remote-control-panel>div[hidden]{display:none}
+.remote-control-panel .task-command{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:6px 0;min-width:0}
+.remote-control-panel .task-command-title{grid-column:1;grid-row:1;align-self:center;flex-wrap:nowrap;gap:5px;justify-content:flex-start}
+.remote-control-panel .task-command-title h3{font-size:11px;white-space:nowrap}
+.remote-control-panel .task-command-title .badge{font-size:9px;padding:3px 5px;white-space:nowrap}
+.remote-control-panel .remote-button-group{grid-column:2;grid-row:1;display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.remote-control-panel .remote-tools{grid-column:3;grid-row:1;display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.remote-key,.remote-tool{border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:5px 8px;min-height:29px;font-family:inherit;font-size:11px;font-weight:600;line-height:1.3;white-space:nowrap;cursor:pointer}
+.remote-key{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.remote-key>span{font-size:13px;color:var(--moss);line-height:1}
+.remote-key:hover:not(:disabled),.remote-tool:hover:not(:disabled){border-color:var(--moss);background:var(--paper)}
+.remote-key[aria-pressed=true],.remote-tool[aria-pressed=true]{background:#e4eadb;border-color:var(--moss);color:var(--moss)}
+.remote-stop{color:#935f18;border-color:#dcc59c;background:#fcf5e8}
+.remote-tool{font-weight:400;font-size:10px;color:var(--muted);padding:5px 6px}
+.remote-key:focus-visible,.remote-tool:focus-visible,.remote-parameter-panel button:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
+.remote-control-panel button:disabled,.remote-control-panel input:disabled{opacity:.45;cursor:not-allowed}
+.remote-control-panel .remote-speed-row{grid-column:2/-1;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;min-width:0}
+.remote-speed-row label{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
+.remote-speed-row input{width:60px;min-width:0;min-height:25px;border:1px solid var(--line);border-radius:5px;padding:3px 5px;background:var(--surface);color:var(--ink);font:11px var(--mono)}
+.remote-speed-row small{font-size:9px}
+.remote-control-panel .command-feedback{grid-column:2/-1;font-size:10px;line-height:1.4;min-height:0;margin:0;color:var(--moss);overflow-wrap:anywhere}
+.remote-control-panel .command-feedback:empty{display:none}
+.remote-control-panel .disturbance-current{grid-column:3;grid-row:2;justify-self:end;font-size:9px;color:var(--muted);margin:0;white-space:nowrap}
+.remote-control-panel .remote-disturbance .command-feedback{grid-column:2;grid-row:2}
+.remote-unavailable{grid-column:2/-1;margin:0;font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.remote-live-value{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.remote-parameter-panel{position:fixed;inset:auto;margin:0;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);box-shadow:0 8px 30px #20291e24;overflow:auto;overscroll-behavior:contain;max-width:calc(100vw - 24px)}
+.remote-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:12px}
+.remote-editor-heading button{border:0;border-radius:4px;width:24px;height:24px;color:var(--muted);background:var(--paper);font-size:18px;line-height:1;cursor:pointer}
+.remote-control-panel .remote-parameter-panel .command-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.remote-parameter-panel .command-fields label{display:flex;flex-direction:column;align-items:start;gap:4px;min-width:0;font-size:11px}
+.remote-parameter-panel .command-fields input{width:100%;padding:6px;font:11px var(--mono)}
+.remote-parameter-panel .command-fields small{align-self:start;font-size:9px;color:var(--muted)}
+.remote-control-panel .remote-parameter-panel .disturbance-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.remote-parameter-panel .disturbance-fields label{gap:4px;font-size:10px}
+.remote-parameter-panel .disturbance-fields input{padding:6px;font-size:11px}
+.remote-control-panel .remote-parameter-panel .command-actions{gap:8px;margin-top:12px}
+.remote-editor-note{font-size:10px;line-height:1.6;color:var(--muted);margin:10px 0 0}
+.remote-parameter-panel .disturbance-history:empty{display:none}
+@media(max-width:650px){
+ .remote-control-panel{padding:6px 12px}
+ .remote-control-panel .task-command{gap:5px 8px}
+ .remote-control-panel .remote-tools{grid-column:2;grid-row:2;justify-content:flex-start}
+ .remote-control-panel .remote-command .remote-speed-row{grid-column:2;grid-row:3;gap:5px 8px}
+ .remote-control-panel .remote-command .command-feedback{grid-row:4}
+ .remote-control-panel .task-command-title{align-self:start;padding-top:6px;flex-direction:column;align-items:start}
+ .remote-control-panel .remote-resets>.remote-tool,.remote-control-panel .remote-disturbance>[data-control-toggle]{grid-column:2;grid-row:2;justify-self:start}
+ .remote-control-panel .remote-disturbance .command-feedback{grid-row:3}
+ .remote-key{padding:5px 7px}
+}

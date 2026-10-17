@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {state,defaultValue,change,fieldStatus} from '../web/js/state.js';
+import {applyDraftBase,trainingOverrides} from '../web/js/features/draft-base.js';
+import {survivalSummary} from '../web/js/components/survival.js';
+const cfg={task_id:'Task',fields:[{path:'env.scene.num_envs',type:'integer',minimum:1,default_value:1},{path:'agent.algorithm.learning_rate',type:'number',minimum:1e-9,default_value:.001}],rewards:[{name:'balance',weight:1,params:{gain:2}}]};
+state.workspace={workspace_id:'workspace'};state.registeredConfig=structuredClone(cfg);state.config=structuredClone(cfg);state.run={title:'current-training'};
+const snapshot={workspace_id:'workspace',run_id:'record',task_id:'Task',effective_config:{'env.scene.num_envs':4096,'agent.algorithm.learning_rate':.0007,'env.rewards.balance.weight':.5,'env.sim.mujoco.timestep':.005,'env.decimation':4},metrics:[{tag:'Train/mean_episode_length',quality:'valid',value:1000,step:5}]};
+assert.equal(applyDraftBase(snapshot),true);assert.equal(defaultValue('env.scene.num_envs'),4096);assert.equal(fieldStatus('env.scene.num_envs').changed,false);
+change('agent.algorithm.learning_rate',.0002);
+const sent=trainingOverrides();assert.equal(sent['env.scene.num_envs'],4096);assert.equal(sent['agent.algorithm.learning_rate'],.0002);assert.equal(sent['env.rewards.balance.weight'],.5);
+assert.equal(state.registeredConfig.fields[0].default_value,1);
+assert.equal(survivalSummary(snapshot).value,'20.00 s');
+assert.equal(survivalSummary({...snapshot,effective_config:{}}).value,'1,000 步');
+assert.equal(survivalSummary({...snapshot,metrics:[]}).value,'—');
+console.log(JSON.stringify({passed:true,checks:['current_task_baseline','unmodified_parallel_environments_carried_to_start','only_user_changes_are_marked','source_config_immutable','record_step_to_seconds','no_unit_guess_or_survival_rate_guess']}));

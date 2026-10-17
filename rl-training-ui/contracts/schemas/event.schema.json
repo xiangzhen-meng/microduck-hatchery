@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "workspace_id",
+    "run_id",
+    "event_type",
+    "cursor",
+    "observed_at",
+    "data"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_type": {
+      "enum": [
+        "metrics_updated",
+        "snapshot_required",
+        "source_stale"
+      ]
+    },
+    "cursor": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}
