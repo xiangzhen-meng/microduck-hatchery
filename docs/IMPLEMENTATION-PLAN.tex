@@ -1,0 +1,85 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=1.8cm,top=2.0cm,bottom=2.0cm]{geometry}
+\usepackage{longtable,array,booktabs,tabularx,xcolor,enumitem,fancyhdr,lastpage}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{147D78}
+\definecolor{pale}{HTML}{EDF4F5}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\setlist[enumerate]{leftmargin=2em,itemsep=5pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}MICRODUCK HATCHERY}
+\fancyhead[R]{\small 实施计划 · 2026}
+\fancyfoot[C]{\small 第\thepage 页 / 共\pageref{LastPage}页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+
+{\color{teal}\large 项目执行路线}\par
+\vspace{3pt}
+{\color{navy}\Huge\bfseries Microduck Hatchery}\par
+{\color{navy}\LARGE 实施计划}\par
+\vspace{8pt}
+\textbf{规划周期：}2026 年 11 月 10 日 -- 12 月 23 日\par
+\textbf{目标：}按周完成实机集成、机械与动力学分析、动作设计和强化学习验证，并在 12 月 23 日前完成展示与资料归档。
+
+\vspace{6pt}
+\colorbox{pale}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{
+\textbf{执行原则}\quad 硬件、机械/动力学、动作和强化学习并行推进。实机按安全门槛逐级开放；舞蹈轨迹可先在仿真和离线环境开发，不必等待实机全部完成。
+}}
+
+\section*{每周计划}
+\small
+\begin{longtable}{>{\bfseries\raggedright\arraybackslash}p{1.65cm} p{4.45cm} p{4.65cm} p{5.0cm}}
+\toprule
+时间 & 实机与安全 & 机械、动力学与动作 & 强化学习与交付 \\
+\midrule
+\endfirsthead
+\toprule
+时间 & 实机与安全 & 机械、动力学与动作 & 强化学习与交付 \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\small 续下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+11/10--11/16 & 盘点零件与缺件；确认舵机型号、总线协议、电源路径、HAT 引脚和 CAD 版本。完成单舵机台架与 Radxa 通信验证。 & 测量关节、连杆长度、质量和足底尺寸；统一坐标系、零位和关节命名。整理动作需求和风险等级。 & 冻结代码版本，核对模型关节顺序、观测/动作接口、HOME 姿态和控制频率；准备实验记录模板。\textbf{交付：}硬件清单、风险/缺件表、关节映射初稿、模型接口对照表。 \\
+\addlinespace
+11/17--11/23 & 分组装配和接入舵机；逐组扫描 ID、读位置与状态；接入 IMU；确认方向、零位初值和软限位。 & 绘制整机运动链与单腿二维 2R 简图；开始正逆运动学推导、质心与支撑范围初算。制作舞蹈关键帧和离线轨迹检查工具。 & 跑通仿真 reset/step、模型加载和 PPO smoke test；保存短训练日志与 checkpoint。\textbf{交付：}机构图初稿、运动学脚本、仿真基线、分组联调记录。 \\
+\addlinespace
+11/24--11/30 & 达成第一硬节点：形成可控的核心原型，完成 15 个关节逐一回读与低幅度控制；检查停止流程、温升、压降、掉线和干涉。 & 完成首版校准表与整机质量/质心估计。先做“狗熊哆嗦毛”或“奶娃大笑”等低风险动作的平滑轨迹，并在仿真中检查限位与姿态。 & 完成 PPO 基线训练、checkpoint 保存/恢复和初步评估。\textbf{交付：}可控原型记录、零位/限位表、安全日志、至少一套完整仿真动作。 \\
+\addlinespace
+12/1--12/7 & 在保护和支撑条件下回归基础姿态与关节序列；条件允许时尝试小幅重心转移，不急于开放步态。 & 完成单腿正逆运动学、雅可比和奇异位形分析；估算关键姿态的转矩需求。制作舞蹈 V1：关键帧、平滑过渡、节拍和安全限幅。开展关键承力件的静载分析。 & 训练并评估候选策略；记录配置、随机种子、模型参数和失败现象。\textbf{交付：}理论推导与轨迹图初稿、结构风险清单、舞蹈 V1、候选策略评估记录。 \\
+\addlinespace
+12/8--12/14 & 根据日志修正零位、限位和动作参数；仅在稳定条件满足时试基础移动或步态。 & 完成质心、支撑域、足端接触和关节速度/加速度约束分析；对比仿真与实机的目标、反馈和 IMU 姿态。扩展闪身步；踢球动作先做仿真或无球空气踢。 & 导出候选策略，检查训练与部署的预处理、观测顺序、动作映射和限幅；在 Radxa 上先做只读推理及延迟记录。\textbf{交付：}动力学阶段报告、仿真--实机误差表、舞蹈 V2、板端推理对齐记录。 \\
+\addlinespace
+12/15--12/19 & 依次通过离线输出对齐、板端只读推理和保护条件下低幅度动作；每一步都验证急停、超时和异常姿态停止。 & 打磨动作衔接、速度变化和重复性；在仿真中完成 2--3 套动作对比，并记录成功率、跟踪误差、姿态和滑移指标。 & 完成 RL 独立评估；只有安全门槛全部通过才进行受控实机验证，否则保留仿真结果并记录阻塞原因。\textbf{交付：}动作视频与实验 CSV、评估表、结构/动力学结论和部署记录。 \\
+\addlinespace
+12/20--12/23 & \textbf{12/20 冻结功能，12/21--22 回归，12/23 展示。}不再加入高风险新动作；确认供电、停止流程和复演可靠。 & 整理机构图、计算推导、动作轨迹、结构分析、实验对照及失败案例；明确假设和实测数据来源。 & 固定代码、模型、配置和参数版本；归档训练日志、checkpoint、BOM、CAD 版本、接线、关节映射和部署说明。\textbf{交付：}展示材料、设计报告、代码与模型、实验记录和下一阶段问题清单。 \\
+\end{longtable}
+\normalsize
+
+\section*{阶段验收门槛}
+\begin{enumerate}
+  \item \textbf{进入整机控制前：}核实供电路径、极性、逻辑电平和急停方式；按单舵机、分组、全总线的顺序验证。
+  \item \textbf{进入组合动作前：}关节 ID、方向、零位、策略索引和软限位均有唯一记录；低幅度动作可停止、可回读。
+  \item \textbf{进入实机策略测试前：}训练与部署的观测顺序、归一化、动作裁剪和控制周期一致；先做只读推理，再在保护条件下低幅度测试。
+  \item \textbf{最终保底成果：}可控实体原型、安全标定记录、机构图与运动学推导、基础仿真、至少一套完整仿真舞蹈和过程日志。
+\end{enumerate}
+
+真机舞蹈与 RL 实机步态作为逐级争取的目标，不绕过安全门槛。若实机策略测试未通过，保留仿真结果、日志和明确的阻塞原因。
+
+\section*{参考文档}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \texttt{不吃鸭力\_Microduck机械设计基础大作业\_实践指导手册.pdf}
+  \item \texttt{Microduck\_Hatchery\_快速实机与高级开发规划\_2026-12-23.pdf}
+\end{itemize}
+
+\end{document}

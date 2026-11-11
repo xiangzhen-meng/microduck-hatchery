@@ -546,6 +546,16 @@ def make_microduck_roulade_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
         },
     )
 
+    # The Web UI uses the isolated play configuration for manual evaluation.
+    # Keep PPO training on the reverse-course distribution above, but make a
+    # play session answer the specific question: can this checkpoint start a
+    # forward roll from an upright pose?
+    if play:
+        cfg.events["set_roulade_state"].params.update(
+            standing_prob=1.0,
+            midroll_prob=0.0,
+        )
+
     if "push_robot" in cfg.events:
         del cfg.events["push_robot"]
 
